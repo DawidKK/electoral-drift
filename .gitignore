@@ -14,3 +14,7 @@ data/processed/features/*.csv
 data/processed/regions/*.csv
 
 .DS_Store
+
+# Local Graphify review graph, server state and logs
+.review-graph/
+tools

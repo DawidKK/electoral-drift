@@ -22,5 +22,6 @@ def get_election_results(
     election_id: int,
     queries: Annotated[ElectionQueries, Depends(get_election_queries)],
 ) -> list[ElectionResultRead]:
+    print("Getting election results for election_id:", election_id)
     """Return committee-level results for one election."""
     return queries.list_results(election_id)

@@ -12,6 +12,9 @@ requirements.
 - uv
 - Docker and Docker Compose
 
+For the independently installed Neovim/Diffview helper with a Graphify file dependency map, see
+the separate local repository [`review-graph`](../review-graph/README.md).
+
 ## Setup
 
 Install Python dependencies for all workspace packages:

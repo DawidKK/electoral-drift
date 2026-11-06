@@ -13,4 +13,5 @@ def get_election_queries(
     """Bind election queries to the request-scoped database session."""
     # This is the feature's persistence composition point. The router depends on the cohesive query
     # service, while SQLAlchemy session wiring remains outside HTTP endpoint functions.
+    print("Getting election queries with session:", session)
     return ElectionQueries(session)
