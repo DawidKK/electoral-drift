@@ -254,7 +254,7 @@ services:
       POSTGRES_PASSWORD: electoral
       POSTGRES_DB: electoral_db
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - electoral_postgres_data:/var/lib/postgresql/data
 
@@ -267,7 +267,7 @@ The repository should include `.env.example` with sample configuration but no pr
 Example variables:
 
 ```env
-DATABASE_URL=postgresql+psycopg://electoral:electoral@localhost:5432/electoral_db
+DATABASE_URL=postgresql+psycopg://electoral:electoral@localhost:5433/electoral_db
 POSTGRES_USER=electoral
 POSTGRES_PASSWORD=electoral
 POSTGRES_DB=electoral_db

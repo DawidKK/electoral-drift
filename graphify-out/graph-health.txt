@@ -1,0 +1,42 @@
+GRAPH HEALTH WARNING: 194 dangling-endpoint edges; 96 collapsed directed edges; 97 collapsed undirected edges
+[graphify] MultiDiGraph edge-collapse diagnostic
+input: <in-memory>
+input_stage: provided JSON (normal graph.json is post-build)
+effective_directed: <direct-call>
+nodes: 543
+unverified_code_nodes: 0
+raw_edges: 1471
+valid_candidate_edges: 1277
+missing_endpoint_edges: 0
+dangling_endpoint_edges: 194
+external_reference_edges: 0
+self_loop_edges: 0
+exact_duplicate_edges: 0
+directed_unique_endpoint_pairs: 1181
+directed_same_endpoint_collapsed_edges: 96
+undirected_unique_endpoint_pairs: 1180
+undirected_same_endpoint_collapsed_edges: 97
+same_endpoint_group_count: 90
+relation_variant_groups: 88
+source_file_variant_groups: 0
+source_location_variant_groups: 0
+context_variant_groups: 2
+post_build_graph_type: Graph
+post_build_edges: 1366
+producer_suppression_sites: 12
+producer_suppression_examples:
+  - L1785 seen_ids arity=unknown
+  - L2349 seen_ids arity=unknown
+  - L2351 seen_doc_refs arity=unknown
+  - L3018 seen_ids arity=unknown
+  - L3165 seen_ids arity=unknown
+  - L4175 seen_keys arity=unknown
+  - L4361 seen_keys arity=unknown
+  - L7505 seen_ids arity=unknown
+examples:
+  - apps_api_app_features_analytics_dependencies_get_analytics_queries -> apps_api_app_features_analytics_queries_analyticsqueries edges=3 relations=['calls', 'references', 'uses'] locations=['L10', 'L12', 'L15'] contexts=['', 'call', 'return_type']
+  - apps_api_app_features_elections_dependencies_get_election_queries -> apps_api_app_features_elections_queries_electionqueries edges=3 relations=['calls', 'references', 'uses'] locations=['L10', 'L12', 'L17'] contexts=['', 'call', 'return_type']
+  - apps_api_app_features_regions_dependencies_get_region_queries -> apps_api_app_features_regions_queries_regionqueries edges=3 relations=['calls', 'references', 'uses'] locations=['L10', 'L12', 'L16'] contexts=['', 'call', 'return_type']
+  - packages_db_tests_test_stability_calculation_result -> packages_db_electoral_db_analytics_blocresult edges=3 relations=['calls', 'references', 'uses'] locations=['L12', 'L13'] contexts=['', 'call', 'return_type']
+  - packages_ingestion_tests_test_election_ingestion_sample_row -> packages_ingestion_electoral_ingestion_elections_electionresultinput edges=3 relations=['calls', 'references', 'uses'] locations=['L43', 'L44'] contexts=['', 'call', 'return_type']
+note: normal graph.json is post-build; raw producer loss must be measured earlier.

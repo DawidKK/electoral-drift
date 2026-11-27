@@ -1,0 +1,464 @@
+{
+  "apps/api/app/__init__.py": {
+    "mtime": 1784036123.0074098,
+    "seen": 1794001588.199741,
+    "ast_hash": "e242be22cd428a764da47fbcb7dc02a6",
+    "semantic_hash": "e242be22cd428a764da47fbcb7dc02a6"
+  },
+  "apps/api/app/features/__init__.py": {
+    "mtime": 1785146842.1137843,
+    "seen": 1794001588.199744,
+    "ast_hash": "495be0cd47388fe10586b1128e4c859b",
+    "semantic_hash": "495be0cd47388fe10586b1128e4c859b"
+  },
+  "apps/api/app/features/analytics/__init__.py": {
+    "mtime": 1785146844.5255928,
+    "seen": 1794001588.1997461,
+    "ast_hash": "46ac947e2fc7d14deb9e8c659a5a620f",
+    "semantic_hash": "46ac947e2fc7d14deb9e8c659a5a620f"
+  },
+  "apps/api/app/features/analytics/dependencies.py": {
+    "mtime": 1785146844.9776762,
+    "seen": 1794001588.1997461,
+    "ast_hash": "8a065546e43b45645099b39f84c8e8e4",
+    "semantic_hash": "8a065546e43b45645099b39f84c8e8e4"
+  },
+  "apps/api/app/features/analytics/queries.py": {
+    "mtime": 1785146844.8288498,
+    "seen": 1794001588.199747,
+    "ast_hash": "6ba00ff35066f50ba6e91b7e4c1626f3",
+    "semantic_hash": "6ba00ff35066f50ba6e91b7e4c1626f3"
+  },
+  "apps/api/app/features/analytics/router.py": {
+    "mtime": 1785146845.1267252,
+    "seen": 1794001588.199747,
+    "ast_hash": "6caa0410656f445692ae691f69095fc9",
+    "semantic_hash": "6caa0410656f445692ae691f69095fc9"
+  },
+  "apps/api/app/features/analytics/schemas.py": {
+    "mtime": 1785146844.674036,
+    "seen": 1794001588.199748,
+    "ast_hash": "92f1d3a14a04b3546b43d33ed7d886b4",
+    "semantic_hash": "92f1d3a14a04b3546b43d33ed7d886b4"
+  },
+  "apps/api/app/features/elections/__init__.py": {
+    "mtime": 1785146842.7939265,
+    "seen": 1794001588.1997492,
+    "ast_hash": "afcd84b8a945e84b1c8aa64e7b310b59",
+    "semantic_hash": "afcd84b8a945e84b1c8aa64e7b310b59"
+  },
+  "apps/api/app/features/elections/dependencies.py": {
+    "mtime": 1792140983.2290685,
+    "seen": 1794001588.1997492,
+    "ast_hash": "e4a36c1d7de6a17b7b99fa63876ef13f",
+    "semantic_hash": "e4a36c1d7de6a17b7b99fa63876ef13f"
+  },
+  "apps/api/app/features/elections/queries.py": {
+    "mtime": 1785146843.1051242,
+    "seen": 1794001588.19975,
+    "ast_hash": "30441a8b508c381d97b0667aa3912559",
+    "semantic_hash": "30441a8b508c381d97b0667aa3912559"
+  },
+  "apps/api/app/features/elections/router.py": {
+    "mtime": 1792141193.6240826,
+    "seen": 1794001588.19975,
+    "ast_hash": "a9a9e406e8c34f28663b378f004859ee",
+    "semantic_hash": "a9a9e406e8c34f28663b378f004859ee"
+  },
+  "apps/api/app/features/elections/schemas.py": {
+    "mtime": 1785146842.944993,
+    "seen": 1794001588.199751,
+    "ast_hash": "6a5b36e352479673299ba4cdf45cf290",
+    "semantic_hash": "6a5b36e352479673299ba4cdf45cf290"
+  },
+  "apps/api/app/features/health/__init__.py": {
+    "mtime": 1785146842.375278,
+    "seen": 1794001588.1997519,
+    "ast_hash": "e12af994bc62956f7c717097792e2e80",
+    "semantic_hash": "e12af994bc62956f7c717097792e2e80"
+  },
+  "apps/api/app/features/health/router.py": {
+    "mtime": 1785146842.5365422,
+    "seen": 1794001588.1997519,
+    "ast_hash": "c0f952c213e01f26575085539ebea827",
+    "semantic_hash": "c0f952c213e01f26575085539ebea827"
+  },
+  "apps/api/app/features/regions/__init__.py": {
+    "mtime": 1785146843.6715357,
+    "seen": 1794001588.199753,
+    "ast_hash": "b23af6fb6a2fbc6cc543a758372721a2",
+    "semantic_hash": "b23af6fb6a2fbc6cc543a758372721a2"
+  },
+  "apps/api/app/features/regions/dependencies.py": {
+    "mtime": 1785146844.1260958,
+    "seen": 1794001588.199753,
+    "ast_hash": "e2b2864688b75bf2a886970fefd6eafd",
+    "semantic_hash": "e2b2864688b75bf2a886970fefd6eafd"
+  },
+  "apps/api/app/features/regions/queries.py": {
+    "mtime": 1785849195.108499,
+    "seen": 1794001588.199754,
+    "ast_hash": "f4e66ec9ca168dbb3019922775c8777d",
+    "semantic_hash": "f4e66ec9ca168dbb3019922775c8777d"
+  },
+  "apps/api/app/features/regions/router.py": {
+    "mtime": 1785146844.276025,
+    "seen": 1794001588.199755,
+    "ast_hash": "3c035de74af2e5287e6f25fc5ac951b0",
+    "semantic_hash": "3c035de74af2e5287e6f25fc5ac951b0"
+  },
+  "apps/api/app/features/regions/schemas.py": {
+    "mtime": 1785849194.9677298,
+    "seen": 1794001588.199755,
+    "ast_hash": "d665fea1e29b6b782a51cf89ed6de5de",
+    "semantic_hash": "d665fea1e29b6b782a51cf89ed6de5de"
+  },
+  "apps/api/app/infrastructure/__init__.py": {
+    "mtime": 1785146841.708384,
+    "seen": 1794001588.1997561,
+    "ast_hash": "dbeb88b7ffde51f09078d8761fa6c33d",
+    "semantic_hash": "dbeb88b7ffde51f09078d8761fa6c33d"
+  },
+  "apps/api/app/infrastructure/database.py": {
+    "mtime": 1785146841.857535,
+    "seen": 1794001588.1997561,
+    "ast_hash": "5f07ccb6b98a92247afeb5f8efaa3c8f",
+    "semantic_hash": "5f07ccb6b98a92247afeb5f8efaa3c8f"
+  },
+  "apps/api/app/main.py": {
+    "mtime": 1787431104.7298176,
+    "seen": 1794001588.199757,
+    "ast_hash": "80aaadcea70b5a1ed98803cd71ee882b",
+    "semantic_hash": "80aaadcea70b5a1ed98803cd71ee882b"
+  },
+  "apps/api/pyproject.toml": {
+    "mtime": 1787431104.7301002,
+    "seen": 1794001588.199758,
+    "ast_hash": "a05d0c56e87d3c46bfca75c132753f9b",
+    "semantic_hash": "a05d0c56e87d3c46bfca75c132753f9b"
+  },
+  "apps/api/tests/test_analytics_endpoints.py": {
+    "mtime": 1785146894.2819438,
+    "seen": 1794001588.199758,
+    "ast_hash": "67bd8d7ce23e15298f24e1e04b177360",
+    "semantic_hash": "67bd8d7ce23e15298f24e1e04b177360"
+  },
+  "apps/api/tests/test_elections.py": {
+    "mtime": 1785146894.4335592,
+    "seen": 1794001588.199759,
+    "ast_hash": "50d62b1934fe839c45abdc321b229314",
+    "semantic_hash": "50d62b1934fe839c45abdc321b229314"
+  },
+  "apps/api/tests/test_health.py": {
+    "mtime": 1784036220.7459855,
+    "seen": 1794001588.199759,
+    "ast_hash": "f6ffff010cb58e3caed1b03e1b17e094",
+    "semantic_hash": "f6ffff010cb58e3caed1b03e1b17e094"
+  },
+  "apps/api/tests/test_regions.py": {
+    "mtime": 1785849125.08483,
+    "seen": 1794001588.19976,
+    "ast_hash": "81b27c315e542d7b05e790fb890d7d4a",
+    "semantic_hash": "81b27c315e542d7b05e790fb890d7d4a"
+  },
+  "packages/db/alembic/env.py": {
+    "mtime": 1784036220.7462437,
+    "seen": 1794001588.19976,
+    "ast_hash": "152dbda2bf089c5d94aed7d5f16790a2",
+    "semantic_hash": "152dbda2bf089c5d94aed7d5f16790a2"
+  },
+  "packages/db/alembic/versions/0001_initial_schema.py": {
+    "mtime": 1784036233.3655758,
+    "seen": 1794001588.199761,
+    "ast_hash": "819c3a62b21d1d513b0358c2d6622291",
+    "semantic_hash": "819c3a62b21d1d513b0358c2d6622291"
+  },
+  "packages/db/alembic/versions/0002_add_canonical_regions.py": {
+    "mtime": 1785849194.8260791,
+    "seen": 1794001588.1997619,
+    "ast_hash": "db2171129a84e1f44b4433d0d124490c",
+    "semantic_hash": "db2171129a84e1f44b4433d0d124490c"
+  },
+  "packages/db/electoral_db/__init__.py": {
+    "mtime": 1785849231.9376721,
+    "seen": 1794001588.1997619,
+    "ast_hash": "6ff84d69f96788398e8c22138885f3cc",
+    "semantic_hash": "6ff84d69f96788398e8c22138885f3cc"
+  },
+  "packages/db/electoral_db/analytics.py": {
+    "mtime": 1785015768.1442423,
+    "seen": 1794001588.199763,
+    "ast_hash": "a6c8e756f48241ab295ac486da16c1f7",
+    "semantic_hash": "a6c8e756f48241ab295ac486da16c1f7"
+  },
+  "packages/db/electoral_db/base.py": {
+    "mtime": 1784036090.4418347,
+    "seen": 1794001588.199763,
+    "ast_hash": "16deb2759f7de2cf86f328dce6b2d38b",
+    "semantic_hash": "16deb2759f7de2cf86f328dce6b2d38b"
+  },
+  "packages/db/electoral_db/canonical_regions.py": {
+    "mtime": 1785849869.1039312,
+    "seen": 1794001588.199764,
+    "ast_hash": "baf1e101278d2046dc884f01ce132a75",
+    "semantic_hash": "baf1e101278d2046dc884f01ce132a75"
+  },
+  "packages/db/electoral_db/cli.py": {
+    "mtime": 1785849194.5448406,
+    "seen": 1794001588.199764,
+    "ast_hash": "34d28249a41221228984b9c06d36e431",
+    "semantic_hash": "34d28249a41221228984b9c06d36e431"
+  },
+  "packages/db/electoral_db/config.py": {
+    "mtime": 1784036220.7459285,
+    "seen": 1794001588.199765,
+    "ast_hash": "4e65194080a104ed52bb2cb884d9050c",
+    "semantic_hash": "4e65194080a104ed52bb2cb884d9050c"
+  },
+  "packages/db/electoral_db/models.py": {
+    "mtime": 1787431104.732258,
+    "seen": 1794001588.199766,
+    "ast_hash": "1e0f3c423a657c8cf27a35cf1651606d",
+    "semantic_hash": "1e0f3c423a657c8cf27a35cf1651606d"
+  },
+  "packages/db/electoral_db/session.py": {
+    "mtime": 1784193305.8281987,
+    "seen": 1794001588.199766,
+    "ast_hash": "efb5d80501c406ee3c5b3f1c6288b992",
+    "semantic_hash": "efb5d80501c406ee3c5b3f1c6288b992"
+  },
+  "packages/db/pyproject.toml": {
+    "mtime": 1785849194.686131,
+    "seen": 1794001588.199767,
+    "ast_hash": "33702fef9f30196fd1bf932d81c52155",
+    "semantic_hash": "33702fef9f30196fd1bf932d81c52155"
+  },
+  "packages/db/tests/test_canonical_regions.py": {
+    "mtime": 1785849231.7876852,
+    "seen": 1794001588.199767,
+    "ast_hash": "7fd2b83795540037b55bf2275e7b3786",
+    "semantic_hash": "7fd2b83795540037b55bf2275e7b3786"
+  },
+  "packages/db/tests/test_metadata.py": {
+    "mtime": 1787431104.7325194,
+    "seen": 1794001588.199768,
+    "ast_hash": "5338d69356e97892e151dbbff2032f96",
+    "semantic_hash": "5338d69356e97892e151dbbff2032f96"
+  },
+  "packages/db/tests/test_migration_integration.py": {
+    "mtime": 1785013279.9466553,
+    "seen": 1794001588.199768,
+    "ast_hash": "d94ce8619706a19ea2126b4a3cb075d6",
+    "semantic_hash": "d94ce8619706a19ea2126b4a3cb075d6"
+  },
+  "packages/db/tests/test_stability_calculation.py": {
+    "mtime": 1785014726.6490316,
+    "seen": 1794001588.199769,
+    "ast_hash": "c32c9e4536b9a5c77e594679c1d13055",
+    "semantic_hash": "c32c9e4536b9a5c77e594679c1d13055"
+  },
+  "packages/ingestion/electoral_ingestion/__init__.py": {
+    "mtime": 1789250881.9104545,
+    "seen": 1794001588.199775,
+    "ast_hash": "711d8a32f7892cfbb113f0a7bfacbc9a",
+    "semantic_hash": "711d8a32f7892cfbb113f0a7bfacbc9a"
+  },
+  "packages/ingestion/electoral_ingestion/bdl_unemployment.py": {
+    "mtime": 1789251299.845213,
+    "seen": 1794001588.199776,
+    "ast_hash": "dc4008a57025bfe72edb5f9558b912c3",
+    "semantic_hash": "dc4008a57025bfe72edb5f9558b912c3"
+  },
+  "packages/ingestion/electoral_ingestion/cli.py": {
+    "mtime": 1789250881.9760454,
+    "seen": 1794001588.1997771,
+    "ast_hash": "413052991445ae0425a6680f45a73abc",
+    "semantic_hash": "413052991445ae0425a6680f45a73abc"
+  },
+  "packages/ingestion/electoral_ingestion/elections.py": {
+    "mtime": 1785013279.9471776,
+    "seen": 1794001588.1997771,
+    "ast_hash": "400edaa50b7be1375586335c1be35647",
+    "semantic_hash": "400edaa50b7be1375586335c1be35647"
+  },
+  "packages/ingestion/electoral_ingestion/regions.py": {
+    "mtime": 1784193434.3618214,
+    "seen": 1794001588.199778,
+    "ast_hash": "a6d74ab25feb0c90b8875519e73d4350",
+    "semantic_hash": "a6d74ab25feb0c90b8875519e73d4350"
+  },
+  "packages/ingestion/electoral_ingestion/sejm_interim.py": {
+    "mtime": 1785247030.9168842,
+    "seen": 1794001588.199778,
+    "ast_hash": "cd2b8483e8bfc0a7c9dcce0dcfaddf4e",
+    "semantic_hash": "cd2b8483e8bfc0a7c9dcce0dcfaddf4e"
+  },
+  "packages/ingestion/electoral_ingestion/sejm_processed.py": {
+    "mtime": 1785247018.104993,
+    "seen": 1794001588.199779,
+    "ast_hash": "527095f09cc6c253cf27477bf80e09aa",
+    "semantic_hash": "527095f09cc6c253cf27477bf80e09aa"
+  },
+  "packages/ingestion/electoral_ingestion/socioeconomic.py": {
+    "mtime": 1789251374.2252133,
+    "seen": 1794001588.199779,
+    "ast_hash": "5922f7b3e94ce6ee8d5c219b207569a5",
+    "semantic_hash": "5922f7b3e94ce6ee8d5c219b207569a5"
+  },
+  "packages/ingestion/electoral_ingestion/terc.py": {
+    "mtime": 1789250896.7240837,
+    "seen": 1794001588.19978,
+    "ast_hash": "c6f5b1ee5d2aaea1ba4de2c366afe763",
+    "semantic_hash": "c6f5b1ee5d2aaea1ba4de2c366afe763"
+  },
+  "packages/ingestion/electoral_ingestion/terc_regions.py": {
+    "mtime": 1789250896.724042,
+    "seen": 1794001588.19978,
+    "ast_hash": "d0c28ffcbe7e20e2722b8b0415cd660b",
+    "semantic_hash": "d0c28ffcbe7e20e2722b8b0415cd660b"
+  },
+  "packages/ingestion/pyproject.toml": {
+    "mtime": 1789250882.0453625,
+    "seen": 1794001588.1997812,
+    "ast_hash": "9b2b36f21a5ecf9014da672e589bdc1d",
+    "semantic_hash": "9b2b36f21a5ecf9014da672e589bdc1d"
+  },
+  "packages/ingestion/tests/test_bdl_unemployment.py": {
+    "mtime": 1789251828.655057,
+    "seen": 1794001588.1997812,
+    "ast_hash": "901724d01e37cc49e78f76f0e5dc670e",
+    "semantic_hash": "901724d01e37cc49e78f76f0e5dc670e"
+  },
+  "packages/ingestion/tests/test_election_ingestion.py": {
+    "mtime": 1784201025.5195758,
+    "seen": 1794001588.199782,
+    "ast_hash": "3208069bb11cc92a14e1f146c9d22276",
+    "semantic_hash": "3208069bb11cc92a14e1f146c9d22276"
+  },
+  "packages/ingestion/tests/test_region_ingestion.py": {
+    "mtime": 1784193434.3617566,
+    "seen": 1794001588.1997828,
+    "ast_hash": "1e91b0265a700f4d84bf340b79612a4f",
+    "semantic_hash": "1e91b0265a700f4d84bf340b79612a4f"
+  },
+  "packages/ingestion/tests/test_sejm_interim.py": {
+    "mtime": 1785246841.2221768,
+    "seen": 1794001588.1997828,
+    "ast_hash": "06b20c072a5d17de14436bc59dcc6d70",
+    "semantic_hash": "06b20c072a5d17de14436bc59dcc6d70"
+  },
+  "packages/ingestion/tests/test_sejm_processed.py": {
+    "mtime": 1785247030.916775,
+    "seen": 1794001588.199784,
+    "ast_hash": "36db007651aa39a3ba6fc5fe63c6d6fb",
+    "semantic_hash": "36db007651aa39a3ba6fc5fe63c6d6fb"
+  },
+  "packages/ingestion/tests/test_socioeconomic_ingestion.py": {
+    "mtime": 1789251363.5097523,
+    "seen": 1794001588.199784,
+    "ast_hash": "47a3d7e5e07f25500d0b7f41804ca05a",
+    "semantic_hash": "47a3d7e5e07f25500d0b7f41804ca05a"
+  },
+  "packages/ingestion/tests/test_terc_regions.py": {
+    "mtime": 1789251413.7902825,
+    "seen": 1794001588.199785,
+    "ast_hash": "cd60738c5af1d11ae0718858a3c08114",
+    "semantic_hash": "cd60738c5af1d11ae0718858a3c08114"
+  },
+  "pyproject.toml": {
+    "mtime": 1785241806.0973108,
+    "seen": 1794001588.199785,
+    "ast_hash": "4c30b092b4987f94ecf99019bad4127a",
+    "semantic_hash": "4c30b092b4987f94ecf99019bad4127a"
+  },
+  ".agents/skills/python-api-tdd/SKILL.md": {
+    "mtime": 1787919837.152926,
+    "seen": 1794001588.199786,
+    "ast_hash": "4710b0b540936537e824da728743ddf1",
+    "semantic_hash": "4710b0b540936537e824da728743ddf1"
+  },
+  ".agents/skills/python-api-tdd/agents/openai.yaml": {
+    "mtime": 1785012976.2478204,
+    "seen": 1794001588.199786,
+    "ast_hash": "60c947aab5ed94f639c7cfc77391453c",
+    "semantic_hash": "60c947aab5ed94f639c7cfc77391453c"
+  },
+  "AGENTS.md": {
+    "mtime": 1787919872.4625924,
+    "seen": 1794001588.199787,
+    "ast_hash": "f47eaaf7dfb551c91a9cb72ee4e54a05",
+    "semantic_hash": "f47eaaf7dfb551c91a9cb72ee4e54a05"
+  },
+  "CONTEXT.md": {
+    "mtime": 1789249570.7629387,
+    "seen": 1794001588.199788,
+    "ast_hash": "33908700de209e1575b950cb076a3ced",
+    "semantic_hash": "33908700de209e1575b950cb076a3ced"
+  },
+  "README.md": {
+    "mtime": 1792141692.3307734,
+    "seen": 1794001588.199788,
+    "ast_hash": "856c48004be971ec8bc2ed4a2e0c7602",
+    "semantic_hash": "856c48004be971ec8bc2ed4a2e0c7602"
+  },
+  "docker-compose.yml": {
+    "mtime": 1784035950.248675,
+    "seen": 1794001588.199789,
+    "ast_hash": "8ff176dd59d87224f6176b5c1188609f",
+    "semantic_hash": "8ff176dd59d87224f6176b5c1188609f"
+  },
+  "docs/adr/0001-model-warsaw-at-municipality-level.md": {
+    "mtime": 1789249580.305244,
+    "seen": 1794001588.199789,
+    "ast_hash": "78352d71308cd00e9ee99c16798320e1",
+    "semantic_hash": "78352d71308cd00e9ee99c16798320e1"
+  },
+  "docs/agents/domain.md": {
+    "mtime": 1787918505.7883184,
+    "seen": 1794001588.19979,
+    "ast_hash": "5c554b97de22d1765176bc82093ca190",
+    "semantic_hash": "5c554b97de22d1765176bc82093ca190"
+  },
+  "docs/agents/issue-tracker.md": {
+    "mtime": 1787918505.6590126,
+    "seen": 1794001588.19979,
+    "ast_hash": "f6ea6281af476a211243069a6cd171f8",
+    "semantic_hash": "f6ea6281af476a211243069a6cd171f8"
+  },
+  "docs/agents/triage-labels.md": {
+    "mtime": 1787918505.7236626,
+    "seen": 1794001588.1997912,
+    "ast_hash": "22add54cb98451c55b20e6b7992d4a85",
+    "semantic_hash": "22add54cb98451c55b20e6b7992d4a85"
+  },
+  "docs/api_contract.md": {
+    "mtime": 1787431104.7308598,
+    "seen": 1794001588.1997912,
+    "ast_hash": "f785c4b4a7a5019087729d0a553c1cba",
+    "semantic_hash": "f785c4b4a7a5019087729d0a553c1cba"
+  },
+  "docs/database_schema.md": {
+    "mtime": 1789251452.447756,
+    "seen": 1794001588.1997921,
+    "ast_hash": "852c8bcd45fa2cfeed358da2f977fb9d",
+    "semantic_hash": "852c8bcd45fa2cfeed358da2f977fb9d"
+  },
+  "docs/flow.md": {
+    "mtime": 1789251927.621985,
+    "seen": 1794001588.1997929,
+    "ast_hash": "d7ec66116ef61be9518572f1278dfec4",
+    "semantic_hash": "d7ec66116ef61be9518572f1278dfec4"
+  },
+  "docs/ingestion.md": {
+    "mtime": 1789251452.3761523,
+    "seen": 1794001588.1997929,
+    "ast_hash": "48c2016574e9b2b709509a0209a776d1",
+    "semantic_hash": "48c2016574e9b2b709509a0209a776d1"
+  },
+  "docs/teryt_mapping.md": {
+    "mtime": 1789251452.519176,
+    "seen": 1794001588.1997938,
+    "ast_hash": "3db5738b6ab0535012d0ba64941ad03c",
+    "semantic_hash": "3db5738b6ab0535012d0ba64941ad03c"
+  }
+}

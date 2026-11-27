@@ -207,3 +207,7 @@ Optional columns:
 The importer writes to `core.elections`, `core.committees`, and `core.election_results`.
 Regions and political blocs must already exist. Percentages are stored as percentage
 points, so `42.1000` means 42.1 percent.
+
+An election is identified by `election_date`, `election_type`, and `round`. `description` is
+only a label: re-importing with a different non-empty description updates the existing
+election instead of creating a second one, and an empty description keeps the stored label.

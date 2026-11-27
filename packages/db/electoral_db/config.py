@@ -2,7 +2,7 @@ import os
 from dataclasses import dataclass
 from functools import lru_cache
 
-DEFAULT_DATABASE_URL = "postgresql+psycopg://electoral:electoral@localhost:5432/electoral_db"
+DEFAULT_DATABASE_URL = "postgresql+psycopg://electoral:electoral@localhost:5433/electoral_db"
 
 
 @dataclass(frozen=True)

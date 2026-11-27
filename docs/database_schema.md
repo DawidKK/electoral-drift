@@ -85,6 +85,7 @@ Required columns:
 - `election_type TEXT NOT NULL`
 - `round INT DEFAULT 1`
 - `description TEXT`
+- `UNIQUE(election_date, election_type, round)`
 
 Accepted initial `election_type` values:
 

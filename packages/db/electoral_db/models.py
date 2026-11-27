@@ -61,6 +61,9 @@ class Region(Base):
 class Election(Base):
     __tablename__ = "elections"
     __table_args__ = (
+        UniqueConstraint(
+            "election_date", "election_type", "round", name="uq_elections_date_type_round"
+        ),
         Index("idx_elections_year_type", "election_year", "election_type"),
         {"schema": "core"},
     )

@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-electoral}
       POSTGRES_DB: ${POSTGRES_DB:-electoral_db}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - electoral_postgres_data:/var/lib/postgresql/data
     healthcheck:

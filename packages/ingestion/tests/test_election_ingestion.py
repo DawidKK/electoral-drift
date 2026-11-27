@@ -1,13 +1,17 @@
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
 import pytest
+from electoral_db.models import Election, Region
 from electoral_ingestion.elections import (
     ElectionResultInput,
     import_election_results,
     load_election_results_csv,
     normalize_election_result_row,
 )
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 
 class FakeModel:
@@ -141,3 +145,39 @@ def test_import_election_results_rejects_unknown_region() -> None:
 
     with pytest.raises(ValueError, match="Import regions first"):
         import_election_results(session, [sample_row()])
+
+
+def test_import_election_results_updates_description_of_existing_election() -> None:
+    existing_election = FakeModel(id=3, description="Sejm 2023")
+    session = FakeElectionSession(
+        scalar_results=[
+            FakeModel(id=1, teryt_code="0264011"),
+            FakeModel(id=2, name="ko_bloc"),
+            existing_election,
+            FakeModel(id=4, bloc_id=2),
+            None,
+        ]
+    )
+
+    summary = import_election_results(
+        session, [replace(sample_row(), description="Wybory do Sejmu 2023")]
+    )
+
+    assert summary.elections_created == 0
+    assert existing_election.description == "Wybory do Sejmu 2023"
+
+
+def test_reimport_with_changed_description_keeps_one_election(pg_session: Session) -> None:
+    pg_session.add(Region(teryt_code="9999991", name="Testowa", region_type="urban_municipality"))
+    pg_session.flush()
+    row = replace(sample_row(), election_date=date(2099, 10, 15), teryt_code="9999991")
+
+    import_election_results(pg_session, [replace(row, description="Sejm 2099")])
+    summary = import_election_results(pg_session, [replace(row, description="Sejm RP 2099")])
+
+    elections = pg_session.scalars(
+        select(Election).where(Election.election_date == date(2099, 10, 15))
+    ).all()
+    assert summary.elections_created == 0
+    assert summary.results_unchanged == 1
+    assert [election.description for election in elections] == ["Sejm RP 2099"]

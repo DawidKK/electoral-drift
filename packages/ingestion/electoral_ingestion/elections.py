@@ -169,10 +169,12 @@ def _get_or_create_election(session: Session, row: ElectionResultInput) -> tuple
             Election.election_date == row.election_date,
             Election.election_type == row.election_type,
             Election.round == row.round,
-            Election.description == row.description,
         )
     )
     if election is not None:
+        # Description is only a label; a changed label updates the event instead of duplicating it.
+        if row.description is not None:
+            election.description = row.description
         return election, False
 
     election = Election(

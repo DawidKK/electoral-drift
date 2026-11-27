@@ -1,0 +1,22 @@
+{
+  "runs": [
+    {
+      "date": "2026-11-06T21:46:28.202828+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 77,
+      "token_usage_available": false,
+      "note": "Agent tool did not expose usage; zero values are unmeasured placeholders."
+    },
+    {
+      "date": "2026-11-22T12:59:17.455698+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 77,
+      "token_usage_available": false,
+      "note": "Subagent reported ~92k total tokens without input/output split."
+    }
+  ],
+  "total_input_tokens": 0,
+  "total_output_tokens": 0
+}

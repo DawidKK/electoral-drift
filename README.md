@@ -35,12 +35,9 @@ Start PostgreSQL and pgAdmin:
 docker compose up -d db pgadmin
 ```
 
-If local port `5432` is already in use, start PostgreSQL on another host port:
-
-```bash
-POSTGRES_PORT=5433 docker compose up -d db
-DATABASE_URL=postgresql+psycopg://electoral:electoral@localhost:5433/electoral_db uv run alembic upgrade head
-```
+PostgreSQL is published on host port `5433`, not the usual `5432`, so it can run next to
+another local PostgreSQL. Every default (Docker Compose, `alembic.ini`, the Python packages)
+already points to `localhost:5433`; no `.env` file or shell variables are needed.
 
 Run database migrations:
 
@@ -167,6 +164,18 @@ implementation, refactoring, self-review, and all quality gates.
 Run tests:
 
 ```bash
+uv run pytest
+```
+
+PostgreSQL integration tests are skipped unless `ELECTORAL_TEST_DATABASE_URL` points to a
+migrated, disposable database. Each test runs in a transaction that is rolled back:
+
+```bash
+docker run -d --rm --name electoral-test-db -e POSTGRES_USER=electoral \
+  -e POSTGRES_PASSWORD=electoral -e POSTGRES_DB=electoral_test \
+  -p 127.0.0.1:55432:5432 postgres:16
+export ELECTORAL_TEST_DATABASE_URL=postgresql+psycopg://electoral:electoral@127.0.0.1:55432/electoral_test
+DATABASE_URL=$ELECTORAL_TEST_DATABASE_URL uv run alembic upgrade head
 uv run pytest
 ```
 
