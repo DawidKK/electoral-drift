@@ -135,6 +135,26 @@ The imported variable is `registered_unemployed_working_age_share`, expressed in
 points. It is not the official registered unemployment rate. See `docs/ingestion.md` for the
 source contract, validation rules, provenance, and the declared 2018 Chełmiec TERC exception.
 
+Download the GUS/BDL municipality PIT share per resident (income proxy) through the BDL API:
+
+```bash
+uv run electoral-download-bdl-pit data/raw/features/pit_na_mieszkanca_2010_2025.csv
+```
+
+Years default to 2010–2025. Validate and import the years covered by TERC snapshots:
+
+```bash
+uv run electoral-transform-bdl-pit-processed \
+  data/raw/features/pit_na_mieszkanca_2010_2025.csv \
+  data/processed/features/pit_na_mieszkanca_2014_2025-gminy.csv \
+  data/raw/teryt/terc --from-year 2014 --to-year 2025
+
+uv run electoral-import-bdl-pit data/processed/features/pit_na_mieszkanca_2014_2025-gminy.csv
+```
+
+The imported variable is `municipality_pit_share_per_resident` in nominal PLN per resident. See
+`docs/ingestion.md` for the variable, raw format, and caveats.
+
 Start the API locally:
 
 ```bash

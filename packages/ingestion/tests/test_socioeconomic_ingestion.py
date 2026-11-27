@@ -1,11 +1,14 @@
 import csv
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 
 import pytest
 from electoral_ingestion.socioeconomic import (
+    MUNICIPALITY_PIT_SHARE_PER_RESIDENT,
+    REGISTERED_UNEMPLOYMENT_SHARE,
     SocioeconomicObservationInput,
-    import_registered_unemployment_share,
+    import_socioeconomic_observations,
     load_socioeconomic_observations_csv,
 )
 
@@ -103,7 +106,9 @@ def test_import_creates_variable_source_and_observation() -> None:
         scalars_results=[[region], []],
     )
 
-    summary = import_registered_unemployment_share(session, [sample_row()])
+    summary = import_socioeconomic_observations(
+        session, [sample_row()], REGISTERED_UNEMPLOYMENT_SHARE
+    )
 
     assert summary.variable_created is True
     assert summary.source_created is True
@@ -141,7 +146,9 @@ def test_import_is_noop_for_identical_observation() -> None:
         scalars_results=[[region], [existing]],
     )
 
-    summary = import_registered_unemployment_share(session, [sample_row()])
+    summary = import_socioeconomic_observations(
+        session, [sample_row()], REGISTERED_UNEMPLOYMENT_SHARE
+    )
 
     assert summary.observations_created == 0
     assert summary.observations_unchanged == 1
@@ -174,7 +181,7 @@ def test_import_rolls_back_when_existing_value_conflicts() -> None:
     )
 
     with pytest.raises(ValueError, match="conflicting socioeconomic observation"):
-        import_registered_unemployment_share(session, [sample_row()])
+        import_socioeconomic_observations(session, [sample_row()], REGISTERED_UNEMPLOYMENT_SHARE)
 
     assert session.rolled_back is True
     assert session.committed is False
@@ -187,6 +194,31 @@ def test_import_rolls_back_for_unknown_region() -> None:
     )
 
     with pytest.raises(ValueError, match="Import regions first"):
-        import_registered_unemployment_share(session, [sample_row()])
+        import_socioeconomic_observations(session, [sample_row()], REGISTERED_UNEMPLOYMENT_SHARE)
 
     assert session.rolled_back is True
+
+
+def test_import_rejects_value_outside_variable_range_before_writing() -> None:
+    session = FakeSession(scalar_results=[], scalars_results=[])
+    row = replace(sample_row(), value=Decimal("100.1"))
+
+    with pytest.raises(ValueError, match="outside the allowed range"):
+        import_socioeconomic_observations(session, [row], REGISTERED_UNEMPLOYMENT_SHARE)
+
+    assert session.added == []
+    assert session.rolled_back is True
+
+
+def test_import_pit_accepts_amounts_and_creates_its_own_variable() -> None:
+    region = FakeModel(id=1, teryt_code="0201011")
+    session = FakeSession(scalar_results=[None, None], scalars_results=[[region], []])
+    row = replace(sample_row(), value=Decimal("6793.30"))
+
+    summary = import_socioeconomic_observations(session, [row], MUNICIPALITY_PIT_SHARE_PER_RESIDENT)
+
+    variable = next(item for item in session.added if hasattr(item, "code"))
+    assert summary.observations_created == 1
+    assert variable.code == "municipality_pit_share_per_resident"
+    assert variable.unit == "PLN per resident"
+    assert session.added[-1].value == Decimal("6793.30")

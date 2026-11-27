@@ -5,7 +5,11 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from electoral_ingestion.terc import WHOLE_MUNICIPALITY_TYPES, load_terc_snapshot
+from electoral_ingestion.terc import (
+    WHOLE_MUNICIPALITY_TYPES,
+    TercRegion,
+    is_in_annual_terc_snapshot,
+)
 
 INTERIM_COLUMNS = (
     "source_teryt_code",
@@ -16,11 +20,6 @@ INTERIM_COLUMNS = (
 )
 PROCESSED_COLUMNS = ("teryt_code", "year", "value", "source_file_sha256")
 YEAR_HEADER = re.compile(r"ogółem;(?P<year>\d{4});\[%\]")
-TERC_VALIDATION_OVERRIDES = {
-    # Chełmiec appeared as urban-rural on 2018-01-01, but the change was reversed the next day.
-    # BDL consistently reports the annual observation under the restored rural code.
-    ("1210022", 2018): "2018-01-02",
-}
 
 
 @dataclass(frozen=True)
@@ -139,7 +138,7 @@ def transform_bdl_unemployment_interim_to_processed(
 
     observations: list[dict[str, str]] = []
     seen: set[tuple[str, int]] = set()
-    snapshots: dict[str, dict[str, object]] = {}
+    snapshots: dict[str, dict[str, TercRegion]] = {}
     for row_number, row in enumerate(source_rows, 2):
         teryt_code = row["source_teryt_code"]
         year = _year(row["year"], interim_path, row_number)
@@ -148,25 +147,7 @@ def transform_bdl_unemployment_interim_to_processed(
             raise ValueError(f"{interim_path}:{row_number}: duplicate observation for {key}.")
         seen.add(key)
 
-        expected_date = f"{year}-01-01"
-        if expected_date not in snapshots:
-            snapshots[expected_date] = load_terc_snapshot(
-                terc_dir / f"{expected_date}.csv",
-                expected_date,
-                allowed_types=WHOLE_MUNICIPALITY_TYPES,
-            )
-        if teryt_code not in snapshots[expected_date]:
-            override_date = TERC_VALIDATION_OVERRIDES.get(key)
-            if override_date is not None:
-                if override_date not in snapshots:
-                    snapshots[override_date] = load_terc_snapshot(
-                        terc_dir / f"{override_date}.csv",
-                        override_date,
-                        allowed_types=WHOLE_MUNICIPALITY_TYPES,
-                    )
-                if teryt_code in snapshots[override_date]:
-                    expected_date = override_date
-        if teryt_code not in snapshots[expected_date]:
+        if not is_in_annual_terc_snapshot(teryt_code, year, terc_dir, snapshots):
             raise ValueError(
                 f"{interim_path}:{row_number}: {teryt_code} is missing from TERC {year}-01-01."
             )

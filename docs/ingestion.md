@@ -151,6 +151,74 @@ Values are percentage points, so `6.5` means 6.5%. The import resolves regions a
 observations in batches. Reimporting the identical source is a no-op. A missing region, changed
 variable metadata, different provenance, or conflicting value rolls back the entire transaction.
 
+## GUS/BDL PIT Per Resident Download
+
+The income proxy is GUS/BDL variable `149128` from subject P2627 *Dochody na 1 mieszkańca*:
+the municipality share in personal income tax (PIT), in PLN per resident, for all
+municipalities including cities with county rights. Household disposable income and average
+wages are not published at municipality level.
+
+Download it through the public BDL API (about 41 requests, roughly one minute):
+
+```bash
+uv run electoral-download-bdl-pit \
+  data/raw/features/pit_na_mieszkanca_2010_2025.csv \
+  --from-year 2010 --to-year 2025
+```
+
+The raw CSV has the columns `bdl_unit_id`, `teryt_code`, `name`, `year`, and `value`. The TERC
+code is derived from the 12-digit BDL unit ID (`030210564011` -> `0264011`). The file keeps
+every level-6 unit, including urban and rural parts of urban-rural municipalities (types `4`
+and `5`) and Warsaw districts (type `8`), which BDL reports as `0`. Missing values stay empty
+and values stay in nominal PLN. Rows are sorted, so an unchanged source yields the same file.
+
+Known properties of the 2010–2025 download:
+
+- Every year covers all whole municipalities in the matching TERC snapshot; Chełmiec 2018
+  needs the same `2018-01-02` exception as P2670.
+- Boguszów-Gorce (`0221011`) reports `0` in 2019 between values of about 700 PLN; it is a
+  source gap, not a fact.
+- 2010–2013 contain 6–12 codes per year that changed type before 2014 (and Wałbrzych's former
+  code `0221091`). They are absent from the 2014–2025 TERC region dictionary, so those years
+  stay in the raw file until TERC snapshots for 2010–2013 are added.
+- Nominal levels are not comparable across years (tax reforms, revenue-law changes). Compare
+  municipalities within one year, for example `ln(value / median of that year)`.
+- 2022 is not comparable even relatively: the municipality ranking correlates about 0.46 with
+  2021 and 2023, versus about 0.98 for every other pair of adjacent years. 2025 also follows
+  the new local-government revenue law. Do not use 2022 as a feature year without review.
+
+## GUS/BDL PIT Raw to Processed and Import
+
+Validate raw PIT values against the TERC snapshot of each year, then import them:
+
+```bash
+uv run electoral-transform-bdl-pit-processed \
+  data/raw/features/pit_na_mieszkanca_2010_2025.csv \
+  data/processed/features/pit_na_mieszkanca_2014_2025-gminy.csv \
+  data/raw/teryt/terc \
+  --from-year 2014 --to-year 2025
+
+uv run electoral-import-bdl-pit \
+  data/processed/features/pit_na_mieszkanca_2014_2025-gminy.csv
+```
+
+The processed step:
+
+- keeps only whole municipalities of types `1`, `2`, and `3`, and reports skipped parts of
+  municipalities and Warsaw districts;
+- keeps only the requested years and requires a `<year>-01-01.csv` TERC snapshot for each;
+- skips empty and zero values, because no municipality collects zero PIT;
+- requires an exact full-code match in the year's snapshot, with the same declared Chełmiec
+  exception as P2670 (`is_in_annual_terc_snapshot` in `terc.py`);
+- writes the shared processed contract `teryt_code`, `year`, `value`, `source_file_sha256`,
+  where the hash is the SHA-256 of the raw file.
+
+For the repository file this produces 29,731 observations for 2014–2025 (P2670 minus the
+Boguszów-Gorce 2019 gap). The importer is the same as for P2670 and writes the variable
+`municipality_pit_share_per_resident` (unit `PLN per resident`). Each variable is described by
+a `SocioeconomicVariableDefinition` in `socioeconomic.py`, which also sets its allowed value
+range; values outside it roll back the whole import.
+
 ## Region CSV Import
 
 Command:

@@ -12,6 +12,11 @@ REGION_TYPES = {
 WHOLE_MUNICIPALITY_TYPES = frozenset({"1", "2", "3"})
 SUPPORTED_REGION_TYPES = frozenset(REGION_TYPES)
 REQUIRED_TERC_COLUMNS = {"WOJ", "POW", "GMI", "RODZ", "NAZWA", "NAZWA_DOD", "STAN_NA"}
+TERC_VALIDATION_OVERRIDES = {
+    # Chełmiec appeared as urban-rural on 2018-01-01, but the change was reversed the next day.
+    # BDL consistently reports the annual observation under the restored rural code.
+    ("1210022", 2018): "2018-01-02",
+}
 
 
 @dataclass(frozen=True)
@@ -72,6 +77,30 @@ def load_terc_snapshot(
             snapshot_date=expected_date,
         )
     return regions
+
+
+def is_in_annual_terc_snapshot(
+    teryt_code: str,
+    year: int,
+    terc_dir: Path,
+    snapshots: dict[str, dict[str, TercRegion]],
+) -> bool:
+    """Check a whole-municipality code against `<year>-01-01.csv` or its declared exception.
+
+    `snapshots` caches loaded files across calls; callers report `len(snapshots)` as read.
+    """
+    for snapshot_date in (f"{year}-01-01", TERC_VALIDATION_OVERRIDES.get((teryt_code, year))):
+        if snapshot_date is None:
+            continue
+        if snapshot_date not in snapshots:
+            snapshots[snapshot_date] = load_terc_snapshot(
+                terc_dir / f"{snapshot_date}.csv",
+                snapshot_date,
+                allowed_types=WHOLE_MUNICIPALITY_TYPES,
+            )
+        if teryt_code in snapshots[snapshot_date]:
+            return True
+    return False
 
 
 def _require_columns(fieldnames: list[str] | None, path: Path) -> None:

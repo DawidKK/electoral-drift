@@ -31,6 +31,9 @@ flowchart TD
     subgraph sources["Źródła danych"]
         raw_elections["PKW Sejm CSV<br/>data/raw/elections/sejm"]
         raw_unemployment["GUS/BDL P2670<br/>data/raw/features"]
+        bdl_api["GUS/BDL API<br/>zmienna 149128"]
+        raw_pit["GUS/BDL PIT na mieszkańca<br/>data/raw/features"]
+        processed_pit["Processed PIT<br/>TERC validated"]
         raw_terc["Historyczne TERC<br/>data/raw/teryt/terc"]
         interim_totals["Interim<br/>gmina-totals"]
         interim_results["Interim<br/>committee-results"]
@@ -50,6 +53,8 @@ flowchart TD
         unemployment_processed_transform["P2670 interim -> processed<br/>bdl_unemployment.py"]
         socioeconomic_import["Import P2670<br/>socioeconomic.py"]
         terc_regions_transform["Słownik regionów<br/>terc_regions.py"]
+        pit_download["Pobranie PIT z API<br/>bdl_pit.py"]
+        pit_processed_transform["PIT raw -> processed<br/>bdl_pit.py"]
     end
 
     subgraph db_pkg["packages/db"]
@@ -133,6 +138,12 @@ flowchart TD
     processed_regions --> regions_import
     processed_results --> elections_import
     raw_unemployment --> unemployment_interim_transform
+    bdl_api --> pit_download
+    pit_download --> raw_pit
+    raw_pit --> pit_processed_transform
+    raw_terc --> pit_processed_transform
+    pit_processed_transform --> processed_pit
+    processed_pit --> socioeconomic_import
     unemployment_interim_transform --> interim_unemployment
     interim_unemployment --> unemployment_processed_transform
     raw_terc --> unemployment_processed_transform
@@ -224,6 +235,9 @@ Najważniejsze zasady aktualnego flow:
 - Wyniki wyborów zależą od wcześniej zaimportowanych regionów i seedowanych bloków politycznych.
 - Obserwacje P2670 zależą od wspólnego historycznego słownika regionów i trafiają do
   znormalizowanych tabel społeczno-ekonomicznych w `core`.
+- Komenda `electoral-download-bdl-pit` pobiera z API BDL udział gmin w PIT na mieszkańca do
+  surowego CSV; po walidacji z TERC trafia on przez ten sam importer co P2670 do
+  `core.socioeconomic_observations` jako druga zmienna.
 - Komenda `electoral-rebuild-canonical-regions` grupuje historyczne wersje TERYT po pierwszych
   sześciu cyfrach i przypisuje im wspólny `canonical_region_id`.
 - Pełne siedmiocyfrowe kody pozostają w `core.regions`; canonical region jest dodatkową warstwą
@@ -240,6 +254,46 @@ Najważniejsze zasady aktualnego flow:
 - Frontend/dashboard nie jest jeszcze zaimplementowany.
 
 ## Logi Flow
+
+### 2026-11-27 - GUS/BDL: Udział Gmin W PIT Na Mieszkańca
+
+Dodano pipeline dla zmiennej 149128 (temat P2627 „Dochody na 1 mieszkańca”, udział gminy w PIT).
+Komenda pobiera ją z API BDL bez przeliczeń do surowego CSV, etap processed sprawdza kody
+względem rocznych snapshotów TERC, a wspólny importer zapisuje ją jako drugą zmienną
+społeczno-ekonomiczną obok P2670.
+
+```mermaid
+flowchart LR
+    api["GUS/BDL API<br/>data/by-variable/149128"]
+    download["electoral-download-bdl-pit<br/>bdl_pit.py"]
+    raw["Raw CSV<br/>pit_na_mieszkanca_2010_2025.csv"]
+    terc["Historyczne TERC<br/>roczne snapshoty"]
+    processed["Processed<br/>2014-2025, TERC validated"]
+    importer["Wspólny importer<br/>socioeconomic.py"]
+    observations["core.socioeconomic_observations"]
+
+    api --> download
+    download --> raw
+    raw --> processed
+    terc --> processed
+    processed --> importer
+    importer --> observations
+```
+
+Opis diagramu:
+
+- Komenda pobiera wszystkie lata jednym zestawem zapytań stronicowanych i zapisuje plik dopiero
+  po pobraniu wszystkich stron.
+- Identyfikator jednostki BDL jest zachowany obok kodu TERC wyliczonego z tego identyfikatora.
+- Raw zawiera także części gmin typów `4` i `5` oraz dzielnice Warszawy; filtrowanie należy do
+  etapu processed.
+- Processed zostawia całe gminy z lat posiadających snapshot TERC; zero jest traktowane jako
+  luka w źródle (Boguszów-Gorce 2019), a nie fakt.
+- Lata 2010–2013 zostają tylko w raw, bo słownik regionów nie zawiera kodów zmienionych przed 2014.
+- Importer przyjmuje definicję zmiennej (metadane, proweniencja, zakres wartości), więc P2670 i PIT
+  korzystają z jednego kodu.
+- Wartości pozostają w złotych na mieszkańca; ranking gmin w danym roku i wybór roku cechy
+  (z wyjątkiem 2022) należą do budowy cech ML.
 
 ### 2026-09-13 - GUS/BDL P2670: Udział Bezrobotnych W Ludności W Wieku Produkcyjnym
 
