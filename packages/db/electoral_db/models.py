@@ -36,7 +36,10 @@ class CanonicalRegion(Base):
 
 class Region(Base):
     __tablename__ = "regions"
-    __table_args__ = {"schema": "core"}
+    __table_args__ = (
+        Index("idx_regions_canonical_region_id", "canonical_region_id"),
+        {"schema": "core"},
+    )
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
     canonical_region_id: Mapped[int | None] = mapped_column(
