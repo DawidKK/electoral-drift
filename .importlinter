@@ -2,6 +2,7 @@
 root_packages =
     app
     electoral_db
+    electoral_ml
 include_external_packages = True
 
 [importlinter:contract:db-does-not-depend-on-api]
@@ -11,6 +12,21 @@ source_modules =
     electoral_db
 forbidden_modules =
     app
+
+[importlinter:contract:ml-and-api-are-independent]
+name = ML batch package and API do not import each other
+type = independence
+modules =
+    app
+    electoral_ml
+
+[importlinter:contract:db-does-not-depend-on-ml]
+name = Database package does not depend on ML
+type = forbidden
+source_modules =
+    electoral_db
+forbidden_modules =
+    electoral_ml
 
 [importlinter:contract:http-does-not-access-persistence]
 name = HTTP routers do not access persistence implementations

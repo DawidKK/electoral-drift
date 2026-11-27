@@ -28,6 +28,23 @@ services:
     volumes:
       - electoral_pgadmin_data:/var/lib/pgadmin
 
+  mlflow:
+    build: infra/mlflow
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_USER: ${POSTGRES_USER:-electoral}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-electoral}
+      # Separate from electoral_db, so Alembic never sees MLflow's own tables.
+      MLFLOW_DATABASE: mlflow
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5001}:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - electoral_mlflow_artifacts:/mlartifacts
+
 volumes:
   electoral_postgres_data:
   electoral_pgadmin_data:
+  electoral_mlflow_artifacts:

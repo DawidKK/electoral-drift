@@ -64,6 +64,16 @@ flowchart TD
         canonical_batch["Canonical regions batch<br/>electoral-rebuild-canonical-regions"]
     end
 
+    subgraph ml_pkg["packages/ml"]
+        ml_tracking["Konfiguracja MLflow<br/>electoral_ml/tracking.py"]
+    end
+
+    subgraph mlflow_service["Docker Compose: mlflow"]
+        mlflow_server["MLflow tracking server<br/>127.0.0.1:5001"]
+        mlflow_db["PostgreSQL: baza mlflow<br/>osobna od electoral_db"]
+        mlflow_artifacts["Wolumen artefaktów<br/>electoral_mlflow_artifacts"]
+    end
+
     subgraph postgres["PostgreSQL"]
         core_canonical_regions["core.canonical_regions"]
         core_regions["core.regions"]
@@ -139,6 +149,9 @@ flowchart TD
     processed_results --> elections_import
     raw_unemployment --> unemployment_interim_transform
     bdl_api --> pit_download
+    ml_tracking --> mlflow_server
+    mlflow_server --> mlflow_db
+    mlflow_server --> mlflow_artifacts
     pit_download --> raw_pit
     raw_pit --> pit_processed_transform
     raw_terc --> pit_processed_transform
@@ -251,9 +264,46 @@ Najważniejsze zasady aktualnego flow:
   automatyczne bramki jakości i architektury.
 - Import Linter wymusza kierunek zależności, a REP, CCP i CRP są sprawdzane semantycznie
   podczas planowania i self-review.
+- `packages/ml` loguje eksperymenty do lokalnego serwera MLflow; runy trafiają do osobnej bazy
+  `mlflow`, a artefakty do wolumenu. Do `ml.model_runs` trafią tylko runy publikowane w aplikacji
+  (ADR 0002). Pakiet nie zawiera jeszcze modelu ani zbioru danych.
 - Frontend/dashboard nie jest jeszcze zaimplementowany.
 
 ## Logi Flow
+
+### 2026-11-27 - MLflow: Lokalne Śledzenie Eksperymentów
+
+Dodano pakiet `packages/ml` i usługę `mlflow` w Docker Compose. Serwer MLflow przechowuje runy
+w osobnej bazie PostgreSQL `mlflow` (w tym samym kontenerze `db`), a artefakty w wolumenie
+Dockera. Kod ML łączy się z serwerem przez `configure_tracking()`, bez SQLite i bez zmiennych
+środowiskowych.
+
+```mermaid
+flowchart LR
+    ml["packages/ml<br/>configure_tracking()"]
+    server["MLflow server<br/>127.0.0.1:5001"]
+    start["start_server.py<br/>tworzy bazę mlflow"]
+    db["PostgreSQL<br/>baza mlflow"]
+    artifacts["Wolumen<br/>electoral_mlflow_artifacts"]
+    published["electoral_db: ml.model_runs<br/>tylko runy publikowane"]
+
+    start --> db
+    start --> server
+    ml --> server
+    server --> db
+    server --> artifacts
+    ml -. "w przyszłości: mlflow_run_id" .-> published
+```
+
+Opis diagramu:
+
+- Przy każdym starcie kontenera skrypt sprawdza, czy baza `mlflow` istnieje, i w razie potrzeby
+  ją tworzy, a potem uruchamia serwer.
+- Baza `mlflow` jest oddzielona od `electoral_db`, więc Alembic nie widzi tabel MLflow.
+- Artefakty (modele, wykresy) są wysyłane do serwera przez HTTP i zapisywane w wolumenie.
+- MLflow przechowuje pełną historię eksperymentów; `ml.model_runs` będzie zawierać wyłącznie runy
+  wybrane do pokazania w API, z odnośnikiem `mlflow_run_id`.
+- Domyślny adres serwera można nadpisać standardową zmienną `MLFLOW_TRACKING_URI`.
 
 ### 2026-11-27 - GUS/BDL: Udział Gmin W PIT Na Mieszkańca
 

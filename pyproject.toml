@@ -8,6 +8,7 @@ dependencies = [
     "electoral-api",
     "electoral-db",
     "electoral-ingestion",
+    "electoral-ml",
 ]
 
 [tool.uv]
@@ -17,12 +18,14 @@ package = false
 electoral-api = { workspace = true }
 electoral-db = { workspace = true }
 electoral-ingestion = { workspace = true }
+electoral-ml = { workspace = true }
 
 [tool.uv.workspace]
 members = [
     "apps/api",
     "packages/db",
     "packages/ingestion",
+    "packages/ml",
 ]
 
 [dependency-groups]
@@ -39,11 +42,13 @@ testpaths = [
     "apps/api/tests",
     "packages/db/tests",
     "packages/ingestion/tests",
+    "packages/ml/tests",
 ]
 pythonpath = [
     "apps/api",
     "packages/db",
     "packages/ingestion",
+    "packages/ml",
 ]
 
 [tool.ruff]
@@ -58,6 +63,7 @@ python_version = "3.14"
 files = [
     "apps/api",
     "packages/db",
+    "packages/ml",
 ]
 exclude = [
     "^packages/ingestion/",

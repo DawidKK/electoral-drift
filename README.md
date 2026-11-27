@@ -39,6 +39,17 @@ PostgreSQL is published on host port `5433`, not the usual `5432`, so it can run
 another local PostgreSQL. Every default (Docker Compose, `alembic.ini`, the Python packages)
 already points to `localhost:5433`; no `.env` file or shell variables are needed.
 
+Start the MLflow experiment tracking server (UI at <http://127.0.0.1:5001>):
+
+```bash
+docker compose up -d mlflow
+```
+
+Runs are stored in a separate PostgreSQL database `mlflow` in the same `db` container, which the
+service creates on first start; artifacts are kept in the `electoral_mlflow_artifacts` volume.
+Python code in `packages/ml` calls `electoral_ml.tracking.configure_tracking()`, which points
+MLflow at this server; set `MLFLOW_TRACKING_URI` only to use a different server.
+
 Run database migrations:
 
 ```bash

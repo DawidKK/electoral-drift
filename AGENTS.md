@@ -49,6 +49,7 @@ Use the following technologies unless the user explicitly decides otherwise:
 - `uv` for Python dependency management,
 - pandas or Polars for data processing,
 - scikit-learn, XGBoost or LightGBM, and SHAP in the ML package,
+- MLflow for experiment tracking in the ML package (see `docs/adr/0002-track-experiments-in-mlflow.md`),
 - React for the frontend,
 - pgAdmin for database inspection and administration,
 - pytest for Python tests.
@@ -241,6 +242,7 @@ Minimal services:
 - `api` — FastAPI,
 - `web` — React,
 - optional `ml` — manually triggered ML job/pipeline,
+- `mlflow` — local MLflow tracking server (PostgreSQL database `mlflow`, artifacts in a volume),
 - optional `pgadmin` — PostgreSQL administration panel.
 
 Preferred minimal PostgreSQL service:
@@ -333,6 +335,10 @@ In the ML package:
 - prefer time-aware validation, for example training on earlier elections and testing on later elections,
 - explicitly prevent time leakage,
 - store metrics, parameters, and predictions,
+- log every training run to MLflow through `electoral_ml.tracking.configure_tracking()`: parameters,
+  feature rules, train and test elections, dataset hash, metrics of the model and its baselines,
+  and artifacts; write to `ml.model_runs` and `ml.predictions` only runs published for the API,
+  with their `mlflow_run_id` (ADR 0002),
 - interpret results with SHAP or other explainability tools only after proper evaluation.
 
 Example target:

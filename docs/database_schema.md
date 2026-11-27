@@ -311,7 +311,9 @@ Leakage rule:
 
 ### `ml.model_runs`
 
-Tracks ML experiments.
+Stores model runs published for the API and dashboard. The full experiment history, including
+discarded runs and artifacts, lives in MLflow; a published run records the `mlflow_run_id` it
+came from (see `docs/adr/0002-track-experiments-in-mlflow.md`).
 
 Required columns:
 
