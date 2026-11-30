@@ -459,6 +459,8 @@ Route documentation by change:
 - **Database schema:** read `docs/database_schema.md`; it is the schema requirements source.
 - **Public HTTP behaviour:** read and update `docs/api_contract.md` with endpoint contract changes.
 - **Ingestion behaviour:** read and update `docs/ingestion.md` with pipeline or command changes.
+- **Features:** read and update `docs/features.md` when adding, changing, or using a
+  socioeconomic variable. Keep it in Polish.
 - **Territorial mapping:** read `docs/teryt_mapping.md` for PKW, TERYT, TERC, historical-region,
   or canonical-region work.
 - **Application flow:** read and update `docs/flow.md` when a feature changes data flow or component
